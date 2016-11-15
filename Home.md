@@ -64,7 +64,6 @@ trait JSPropsFriendInput extends js.Object {
   def key: UndefOr[String] = js.native
   def ref: UndefOr[js.Function] = js.native
   def children: PropsChildren = js.native
- 
   val addFriend : js.Function1[String,Any]=js.native
   
 
@@ -85,12 +84,8 @@ class AddFriendInput(val props: JSPropsFriendInput) extends Component[JSPropsFri
     })
     
   }
-  override def componentDidMount: Unit = {
-    
-
-  }
+  override def componentDidMount: Unit = {}
   override def componentWillReceiveProps(nextProps: JSPropsFriendInput, nextContext: js.Any) {}
-  
   val handleChange:js.Function =(e:Event ) => {
      setState(new JSStateFriendInput{  
         name = e.target.valueOf().asInstanceOf[HTMLInputElement].value
@@ -310,38 +305,7 @@ class Buttons(val props: JSPropsButtons[Any]) extends Component[JSPropsButtons[A
           <Button>8</Button>
         </ButtonGroup>
       </ButtonToolbar>
-      <p></p>
-      <div>
-        <ButtonToolbar>
-          <ButtonGroup bsSize="large">
-            <Button>Left</Button>
-            <Button>Middle</Button>
-            <Button>Right</Button>
-          </ButtonGroup>
-        </ButtonToolbar>
-        <ButtonToolbar>
-          <ButtonGroup>
-            <Button>Left</Button>
-            <Button>Middle</Button>
-            <Button>Right</Button>
-          </ButtonGroup>
-        </ButtonToolbar>
-        <ButtonToolbar>
-          <ButtonGroup bsSize="small">
-            <Button>Left</Button>
-            <Button>Middle</Button>
-            <Button>Right</Button>
-          </ButtonGroup>
-        </ButtonToolbar>
-        <ButtonToolbar>
-          <ButtonGroup bsSize="xsmall">
-            <Button>Left</Button>
-            <Button>Middle</Button>
-            <Button>Right</Button>
-          </ButtonGroup>
-        </ButtonToolbar>
-      </div>
-
+     
       <p></p>
       <ButtonGroup>
         <Button>1</Button>
