@@ -9,8 +9,8 @@
 1. ReactBootstrap Definitions are derived from  https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/react-bootstrap/react-bootstrap.d.ts
 
 ## Annotation XmlToCreatElement 
-* 1. XmlToCreatElement uses Scala XML and generate reactjs createElement 
-* 1. import react.xml.XmlToCreatElement
+* XmlToCreatElement uses Scala XML and generates reactjs createElement 
+* import react.xml.XmlToCreatElement
 
 
 Code Example 
@@ -143,6 +143,81 @@ class AddFriendInput(val props: JSPropsFriendInput) extends Component[JSPropsFri
       
   
 `````` 
+## ReactRouter 
+object ReactRouter contains instances of native objects (Router, Route, Link, history, ...)
+usage: 
+
+``````
+import reactRouter
+import reactRouter.ReactRouter._
+``````
+Documentation of React Router : https://github.com/ReactTraining/react-router
+``````
+ 
+    val friendList = connect(mapStateToProps, null, null)(js.constructorOf[FriendListApp])
+    // pour les reduxForm, il ne faut pas d'objet connect
+    val sampleForm = reduxForm(js.Dynamic.literal("form" -> "sampleForm"))(js.constructorOf[SampleForm])
+    .......
+    @XmlToCreatElement(true)
+    val provider = <Provider store={ store }>
+<Router history={ browserHistory }>
+                                               <Route path="/" component={ App1 }>
+                                                 <IndexRoute component={ Home }/>
+                                                 <Route path="/repos" component={ Repos }>
+                                                   <Route path="/repos/:userName/:repoName" component={ Repo }/>
+                                                 </Route>
+                                                 <Route path="/json" component={ Json1 }/>
+                                                 <Route path="/sampleForm" component={ sampleForm }/>
+                                                 <Route path="/submitValidationForm" component={ submitValidationForm }/>
+                                                 <Route path="/syncValidationForm" component={ syncValidationForm }/>
+                                                 <Route path="/asyncValidateForm" component={ asyncValidateForm }/>
+                                                 <Route path="/initializeFromStateForm" component={ initializeFromStateForm }/>
+                                                 <Route path="/fieldNormalizingForm" component={ fieldNormalizingForm }/>
+                                                 <Route path="/wizardForm" component={ WizardForm }/>
+                                                 <Route path="/fieldArraysForm" component={ fieldArraysForm }/>
+                                                 <Route path="/selectingFormValuesForm" component={ selectingFormValuesForm2 }/>
+                                                 <Route path="/friends" component={ friendList }/>
+                                                 <Route path="/boostrapComponents" component={ BoostrapComponents }>
+                                                   <Route path="/boostrapComponents/buttons" component={ Buttons }/>
+                                                   <Route path="/boostrapComponents/menus" component={ Menus }/>
+                                                   <Route path="/boostrapComponents/modal" component={ ModalSample }/>
+                                                   <Route path="/boostrapComponents/tooltips" component={ Tooltips }/>
+                                                   <Route path="/boostrapComponents/navigation" component={ Navigation }/>
+                                                   <Route path="/boostrapComponents/pageLayout" component={ PageLayout }/>
+                                                   <Route path="/boostrapComponents/forms" component={ Forms }/>
+                                                   <Route path="/boostrapComponents/mediaContent" component={ MediaContent }/>
+                                                   <Route path="/boostrapComponents/miscellaneous" component={ Miscellaneous }/>
+                                                 </Route>
+                                               </Route>
+                                             </Router>
+</Provider>
+    ReactDOM.render(provider, document.getElementById("content"));
+
+  }
+
+} 
+``````
+
+
+
+``````
+ @XmlToCreatElement(true)
+  override def render(): Any = {
+    <div>
+      <h1>*** Liste des Applications ***</h1>
+      <ul role="nav">
+        <li><IndexLink to="/" activeStyle={ red }>Home</IndexLink></li>
+        <li><Link to="/boostrapComponents" activeStyle={ red }>BootstrapComponents</Link></li>
+      </ul>
+      { this.props.children }
+    </div>
+
+  }
+
+``````
+
+
+
 ## ReactBoostrap 
 
 Documentation of React Boostrap components : https://react-bootstrap.github.io/components.html
