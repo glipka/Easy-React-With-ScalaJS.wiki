@@ -161,35 +161,23 @@ Documentation of React Router : https://github.com/ReactTraining/react-router
     @XmlToCreatElement(true)
     val provider = <Provider store={ store }>
 <Router history={ browserHistory }>
-                                               <Route path="/" component={ App1 }>
-                                                 <IndexRoute component={ Home }/>
-                                                 <Route path="/repos" component={ Repos }>
-                                                   <Route path="/repos/:userName/:repoName" component={ Repo }/>
-                                                 </Route>
-                                                 <Route path="/json" component={ Json1 }/>
-                                                 <Route path="/sampleForm" component={ sampleForm }/>
-                                                 <Route path="/submitValidationForm" component={ submitValidationForm }/>
-                                                 <Route path="/syncValidationForm" component={ syncValidationForm }/>
-                                                 <Route path="/asyncValidateForm" component={ asyncValidateForm }/>
-                                                 <Route path="/initializeFromStateForm" component={ initializeFromStateForm }/>
-                                                 <Route path="/fieldNormalizingForm" component={ fieldNormalizingForm }/>
-                                                 <Route path="/wizardForm" component={ WizardForm }/>
-                                                 <Route path="/fieldArraysForm" component={ fieldArraysForm }/>
-                                                 <Route path="/selectingFormValuesForm" component={ selectingFormValuesForm2 }/>
-                                                 <Route path="/friends" component={ friendList }/>
-                                                 <Route path="/boostrapComponents" component={ BoostrapComponents }>
-                                                   <Route path="/boostrapComponents/buttons" component={ Buttons }/>
-                                                   <Route path="/boostrapComponents/menus" component={ Menus }/>
-                                                   <Route path="/boostrapComponents/modal" component={ ModalSample }/>
-                                                   <Route path="/boostrapComponents/tooltips" component={ Tooltips }/>
-                                                   <Route path="/boostrapComponents/navigation" component={ Navigation }/>
-                                                   <Route path="/boostrapComponents/pageLayout" component={ PageLayout }/>
-                                                   <Route path="/boostrapComponents/forms" component={ Forms }/>
-                                                   <Route path="/boostrapComponents/mediaContent" component={ MediaContent }/>
-                                                   <Route path="/boostrapComponents/miscellaneous" component={ Miscellaneous }/>
-                                                 </Route>
-                                               </Route>
-                                             </Router>
+                <Route path="/" component={ App1 }>
+                   <IndexRoute component={ Home }/>
+                <Route path="/repos" component={ Repos }>
+                    <Route path="/repos/:userName/:repoName" component={ Repo }/>
+                </Route>
+                <Route path="/json" component={ Json1 }/>
+                <Route path="/sampleForm" component={ sampleForm }/>
+                <Route path="/submitValidationForm" component={ submitValidationForm }/>
+                <Route path="/syncValidationForm" component={ syncValidationForm }/>
+                <Route path="/boostrapComponents" component={ BoostrapComponents }>
+                     <Route path="/boostrapComponents/buttons" component={ Buttons }/>
+                     <Route path="/boostrapComponents/menus" component={ Menus }/>
+                     <Route path="/boostrapComponents/modal" component={ ModalSample }/>
+                     <Route path="/boostrapComponents/tooltips" component={ Tooltips }/>
+                 </Route>
+             </Route>
+         </Router>
 </Provider>
     ReactDOM.render(provider, document.getElementById("content"));
 
