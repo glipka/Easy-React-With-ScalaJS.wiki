@@ -50,9 +50,10 @@ val wizardFormThirdPage: js.Function = ((props: js.Dynamic) ⇒ { { React.create
 * we override render method to display results
 * State is defined as ScalaJSDefined Object 
 * Events are defined as js.Function, so we can use the bind method (like in javascript) 
+* dumb components may be code as js.Function or custom componts 
 
 
-###Example
+###Example of a Component
 `````` 
 @js.native
 trait JSPropsFriendInput extends js.Object {
@@ -113,11 +114,38 @@ class AddFriendInput(val props: JSPropsFriendInput) extends Component[JSPropsFri
 
 } 
 `````` 
+
+###Example of a dumb Component coded as a js.Function
+`````` 
+ @XmlToCreatElement(true)
+  val favoriteColor: js.Function = (props: js.Dynamic) => {
+    <div>
+      <select onFocus={ (evt: js.Any) => props.input.onFocus } onDrop={ (evt: js.Any) => props.input.onDrop(evt) }       onDragStart={ (evt: js.Any) => props.input.onDragStart(evt) } onBLur={ (evt: js.Any) => props.input.onBlur(evt) } onChange={ (evt: js.Any) => props.input.onChange(evt) }>
+        <option value="">Select a color...</option>
+        { colors.map(valeur => <option value="{valeur}">{ valeur }</option>) }
+      </select>
+      { <span>{ props.meta.error }</span> }
+    </div>
+
+  }
+  @XmlToCreatElement(true)
+  val wizardFormThirdPage: js.Function = (props: js.Dynamic) =>
+    <form onSubmit={ props.handleSubmit }>
+      <div>
+        <label>Favorite Color</label>
+        <Field name="favoriteColor" component={ favoriteColor }/>
+      </div>
+      ....
+      
+  
+`````` 
 ## ReactBoostrap 
 
 Documentation of React Boostrap components : https://react-bootstrap.github.io/components.html
-usage : 
-object ReactBootstrap contains native instances of boostrap component ( Well ,  Tooltip ,  Thumbnail ,  Tabs  ,  Table ,  Tab , ...). It must be imported in code.
+ 
+object ReactBootstrap contains native instances of boostrap component ( Well ,  Tooltip ,  Thumbnail ,  Tabs  ,  Table ,  Tab , ...). It must be imported in code. 
+
+usage:
 `````` 
 import reactBootstrap.ReactBootstrap._
 import reactBootstrap._
