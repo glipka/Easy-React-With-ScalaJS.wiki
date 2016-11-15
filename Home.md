@@ -54,7 +54,7 @@ val wizardFormThirdPage: js.Function = ((props: js.Dynamic) ⇒ { { React.create
 * we override render method to display results
 * State is defined as ScalaJSDefined Object 
 * Events are defined as js.Function, so we can use the bind method (like in javascript) 
-* dumb components may be code as js.Function or custom componts 
+* dumb components may be coded as js.Function or custom components 
 
 
 ###Example of a Component
