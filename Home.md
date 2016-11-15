@@ -1,9 +1,270 @@
 # Welcome to the Easy-React-With-ScalaJS wiki!
 
-React Definitions are inspired of https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/react/react.d.ts 
-ReactRouter Definitions are inspired of https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/react-router/react-router.d.ts
-Redux Definitions are inspired of https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/redux
-ReduxForm Definitions are inspired of https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/redux-form
-ReactRedux Definitions are inspired of https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/react-redux/react-redux.d.ts 
+## References 
+1. ReactJs Definitions are derived from  https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/react/react.d.ts 
+1. ReactRouter Definitions are derived from https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/react-router/react-router.d.ts
+1. Redux Definitions are derived from  https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/redux
+1. ReduxForm Definitions are derived from  https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/redux-form
+1. ReactRedux Definitions are derived from  https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/react-redux/react-redux.d.ts 
+1. ReactBootstrap Definitions are derived from  https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/react-bootstrap/react-bootstrap.d.ts
+
+## Annotation XmlToCreatElement 
+XmlToCreatElement uses Scala XML and generate reactjs createElement 
+Code Example 
+``````
+ @XmlToCreatElement(true)
+  val wizardFormThirdPage: js.Function = (props: js.Dynamic) =>
+    <form onSubmit={ props.handleSubmit }>
+      <div>
+        <label>Favorite Color</label>
+        <Field name="favoriteColor" component={ favoriteColor }/>
+      </div>
+      <div>
+        <label htmlFor="employed">Employed</label>
+        <div>
+          <Field name="employed" id="employed" component="input" type="checkbox"/>
+        </div>
+      </div>
+      <div>
+        <label>Notes</label>
+        <div>
+          <Field name="notes" component="textarea" placeholder="Notes"/>
+        </div>
+      </div>
+      <div>
+        <button type="button" className="previous" onClick={ props.previousPage }>Previous</button>
+        <button type="submit" disabled={ props.pristine || props.submitting }>Submit</button>
+      </div>
+    </form>
+``````
 
 
+
+And the generated Code is 
+`````` 
+val wizardFormThirdPage: js.Function = ((props: js.Dynamic) ⇒ { { React.createElement("form", js.Dynamic.literal.apply(scala.Tuple2("onSubmit", props.handleSubmit)), React.createElement("div", js.Dynamic.literal.apply(), React.createElement("label", js.Dynamic.literal.apply(), "Favorite Color"), React.createElement(Field, js.Dynamic.literal.apply(scala.Tuple2("component", favoriteColor), scala.Tuple2("name", "favoriteColor")))), React.createElement("div", js.Dynamic.literal.apply(), React.createElement("label", js.Dynamic.literal.apply(scala.Tuple2("htmlFor", "employed")), "Employed"), React.createElement("div", js.Dynamic.literal.apply(), React.createElement(Field, js.Dynamic.literal.apply(scala.Tuple2("component", "input"), scala.Tuple2("type", "checkbox"), scala.Tuple2("id", "employed"), scala.Tuple2("name", "employed"))))), React.createElement("div", js.Dynamic.literal.apply(), React.createElement("label", js.Dynamic.literal.apply(), "Notes"), React.createElement("div", js.Dynamic.literal.apply(), React.createElement(Field, js.Dynamic.literal.apply(scala.Tuple2("placeholder", "Notes"), scala.Tuple2("component", "textarea"), scala.Tuple2("name", "notes"))))), React.createElement("div", js.Dynamic.literal.apply(), React.createElement("button", js.Dynamic.literal.apply(scala.Tuple2("onClick", props.previousPage), scala.Tuple2("type", "button"), scala.Tuple2("className", "previous")), "Previous"), React.createElement("button", js.Dynamic.literal.apply(scala.Tuple2("disabled", props.pristine.$bar$bar(props.submitting)), scala.Tuple2("type", "submit")), "Submit"))) } })
+``````
+##Creation of a Custom Component 
+* Custom component extends React Component  
+* we can override methods (componentWillMount, ComponentDidMount, componentWillReceiveProps, ...) 
+* we override render method to display results
+* State is defined as ScalaJSDefined Object 
+* Events are defined as js.Function, so we can use the bind method (like in javascript) 
+
+
+###Example
+`````` 
+@js.native
+trait JSPropsFriendInput extends js.Object {
+  def key: UndefOr[String] = js.native
+  def ref: UndefOr[js.Function] = js.native
+  def children: PropsChildren = js.native
+ 
+  val addFriend : js.Function1[String,Any]=js.native
+  
+
+}
+
+@ScalaJSDefined
+class JSStateFriendInput extends js.Object {
+  var name = ""
+
+}
+
+@ScalaJSDefined
+class AddFriendInput(val props: JSPropsFriendInput) extends Component[JSPropsFriendInput, JSStateFriendInput](props) {
+   val name1: String=""
+  
+  override def componentWillMount: Unit = {
+    setState(new JSStateFriendInput{ // on renseigne le stat 
+       name=name1
+    })
+    
+  }
+  override def componentDidMount: Unit = {
+    
+
+  }
+  override def componentWillReceiveProps(nextProps: JSPropsFriendInput, nextContext: js.Any) {}
+  
+  val handleChange:js.Function =(e:Event ) => {
+     setState(new JSStateFriendInput{  
+        name = e.target.valueOf().asInstanceOf[HTMLInputElement].value
+    })
+  }
+     
+
+ val handleSubmit :js.Function =(e:Event ) => {
+     val value = e.target.valueOf().asInstanceOf[HTMLInputElement].value.trim
+     ...... 
+}
+   
+  @XmlToCreatElement(true)
+  override def render(): Any = {
+     <input
+        type="text"
+        autoFocus="true"
+        placeholder="Type the name of a friend"
+        value={this.state.name}
+        onChange={this.handleChange.bind(this)}
+	onKeyDown={this.handleSubmit.bind(this)} 
+      />
+  }
+
+} 
+`````` 
+## ReactBoostrap 
+
+Documentation of React Boostrap components : https://react-bootstrap.github.io/components.html
+usage : 
+object ReactBootstrap contains native instances of boostrap component ( Well ,  Tooltip ,  Thumbnail ,  Tabs  ,  Table ,  Tab , ...). It must be imported in code.
+`````` 
+import reactBootstrap.ReactBootstrap._
+import reactBootstrap._
+import react.xml.XmlToCreatElement
+`````` 
+
+###Example 
+`````` 
+@ScalaJSDefined
+class Buttons(val props: JSPropsButtons[Any]) extends Component[JSPropsButtons[Any], Any](props) {
+  override def componentWillMount: Unit = {}
+  override def componentWillReceiveProps(nextProps: JSPropsButtons[Any], nextContext: js.Any) {}
+  val onSelectAlert: js.Function = (eventKey: String) => {
+    println(s"Alert from menu item.\neventKey: ${eventKey}");
+  }
+  val ListButtons = js.Array(("Default", 0), ("Primary", 1), ("Success", 2), ("Info", 3), ("Warning", 4), ("Danger", 5), ("Link", 6))
+
+  @XmlToCreatElement(true)
+  val renderDropdownButton: js.Function2[String, Int, Any] = (title: String, i: Int) => {
+    <DropdownButton bsStyle={ title.toLowerCase() } title={ title } key={ i } id={ "dropdown-basic-" + i.toString() }>
+      <MenuItem eventKey="1">Action</MenuItem>
+      <MenuItem eventKey="2">Another action</MenuItem>
+      <MenuItem eventKey="3" active={ true }>Active Item</MenuItem>
+      <MenuItem divider={ true }/>
+      <MenuItem eventKey="4">Separated link</MenuItem>
+    </DropdownButton>
+
+  }
+
+  @XmlToCreatElement
+  override def render(): Any = {
+    <div>
+      <h3>Buttons</h3>
+      <ButtonGroup>
+        <DropdownButton id="dropdwn1" bsStyle="success" title="Dropdown">
+          <MenuItem key="1">Dropdown link</MenuItem>
+          <MenuItem key="2">Dropdown link</MenuItem>
+        </DropdownButton>
+        <Button bsStyle="danger">Middle</Button>
+        <Button bsStyle="warning">Right</Button>
+      </ButtonGroup>
+      <p></p>
+      <div>
+        <p>Fancy larger or smaller buttons? Add bsSize="large", bsSize="small", or bsSize="xsmall" for additional sizes.</p>
+        <ButtonToolbar>
+          <Button bsStyle="primary" bsSize="large">Large button</Button>
+          <Button bsSize="large">Large button</Button>
+        </ButtonToolbar>
+        <ButtonToolbar>
+          <Button bsStyle="primary">Default button</Button>
+          <Button>Default button</Button>
+        </ButtonToolbar>
+        <ButtonToolbar>
+          <Button bsStyle="primary" bsSize="small">Small button</Button>
+          <Button bsSize="small">Small button</Button>
+        </ButtonToolbar>
+        <ButtonToolbar>
+          <Button bsStyle="primary" bsSize="xsmall">Extra small button</Button>
+          <Button bsSize="xsmall">Extra small button</Button>
+        </ButtonToolbar>
+      </div>
+      <p> </p>
+      <ButtonToolbar>
+        <Button>Default</Button>
+        <Button bsStyle="primary" disabled={ true }>Primary</Button>
+        <Button bsStyle="success">Success</Button>
+        <Button bsStyle="info">Info</Button>
+        <Button bsStyle="warning">Warning</Button>
+        <Button bsStyle="danger">Danger</Button>
+        <Button bsStyle="link">Link</Button>
+      </ButtonToolbar>
+      <p></p>
+      <ButtonToolbar>
+        <Button bsStyle="primary" bsSize="large" active="active">Primary button </Button>
+        <Button bsSize="large" active="active">button</Button>
+      </ButtonToolbar>
+      <p></p>
+      <ButtonToolbar>
+        <Button href="#">Link</Button>
+        <Button>Button</Button>
+      </ButtonToolbar>
+      <p></p>
+      <ButtonToolbar>
+        <ButtonGroup>
+          <Button>1</Button>
+          <Button>2</Button>
+          <Button>3</Button>
+          <Button>4</Button>
+        </ButtonGroup>
+        <ButtonGroup>
+          <Button>5</Button>
+          <Button>6</Button>
+          <Button>7</Button>
+        </ButtonGroup>
+        <ButtonGroup>
+          <Button>8</Button>
+        </ButtonGroup>
+      </ButtonToolbar>
+      <p></p>
+      <div>
+        <ButtonToolbar>
+          <ButtonGroup bsSize="large">
+            <Button>Left</Button>
+            <Button>Middle</Button>
+            <Button>Right</Button>
+          </ButtonGroup>
+        </ButtonToolbar>
+        <ButtonToolbar>
+          <ButtonGroup>
+            <Button>Left</Button>
+            <Button>Middle</Button>
+            <Button>Right</Button>
+          </ButtonGroup>
+        </ButtonToolbar>
+        <ButtonToolbar>
+          <ButtonGroup bsSize="small">
+            <Button>Left</Button>
+            <Button>Middle</Button>
+            <Button>Right</Button>
+          </ButtonGroup>
+        </ButtonToolbar>
+        <ButtonToolbar>
+          <ButtonGroup bsSize="xsmall">
+            <Button>Left</Button>
+            <Button>Middle</Button>
+            <Button>Right</Button>
+          </ButtonGroup>
+        </ButtonToolbar>
+      </div>
+
+      <p></p>
+      <ButtonGroup>
+        <Button>1</Button>
+        <Button>2</Button>
+        <DropdownButton title="Dropdown" id="bg-nested-dropdown">
+          <MenuItem eventKey="1">Dropdown link</MenuItem>
+          <MenuItem eventKey="2">Dropdown link</MenuItem>
+        </DropdownButton>
+      </ButtonGroup>
+
+     
+      <p>Create a dropdown button with the DropdownButton  component </p>
+      <ButtonToolbar>{ ListButtons.map(buttonAndId => renderDropdownButton(buttonAndId._1, buttonAndId._2)) }</ButtonToolbar>
+      
+    </div>
+
+  }
+`````` 
+
+ 
