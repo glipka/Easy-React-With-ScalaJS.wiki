@@ -79,7 +79,6 @@ class JSStateFriendInput extends js.Object {
 @ScalaJSDefined
 class AddFriendInput(val props: JSPropsFriendInput) extends Component[JSPropsFriendInput, JSStateFriendInput](props) {
    val name1: String=""
-  
   override def componentWillMount: Unit = {
     setState(new JSStateFriendInput{ // on renseigne le stat 
        name=name1
@@ -160,24 +159,24 @@ Documentation of React Router : https://github.com/ReactTraining/react-router
     .......
     @XmlToCreatElement(true)
     val provider = <Provider store={ store }>
-<Router history={ browserHistory }>
-                <Route path="/" component={ App1 }>
-                   <IndexRoute component={ Home }/>
-                <Route path="/repos" component={ Repos }>
-                    <Route path="/repos/:userName/:repoName" component={ Repo }/>
-                </Route>
-                <Route path="/json" component={ Json1 }/>
-                <Route path="/sampleForm" component={ sampleForm }/>
-                <Route path="/submitValidationForm" component={ submitValidationForm }/>
-                <Route path="/syncValidationForm" component={ syncValidationForm }/>
-                <Route path="/boostrapComponents" component={ BoostrapComponents }>
-                     <Route path="/boostrapComponents/buttons" component={ Buttons }/>
-                     <Route path="/boostrapComponents/menus" component={ Menus }/>
-                     <Route path="/boostrapComponents/modal" component={ ModalSample }/>
-                     <Route path="/boostrapComponents/tooltips" component={ Tooltips }/>
-                 </Route>
-             </Route>
-         </Router>
+    <Router history={ browserHistory }>
+       <Route path="/" component={ App1 }>
+         <IndexRoute component={ Home }/>
+         <Route path="/repos" component={ Repos }>
+             <Route path="/repos/:userName/:repoName" component={ Repo }/>
+         </Route>
+         <Route path="/json" component={ Json1 }/>
+         <Route path="/sampleForm" component={ sampleForm }/>
+         <Route path="/submitValidationForm" component={ submitValidationForm }/>
+         <Route path="/syncValidationForm" component={ syncValidationForm }/>
+         <Route path="/boostrapComponents" component={ BoostrapComponents }>
+              <Route path="/boostrapComponents/buttons" component={ Buttons }/>
+              <Route path="/boostrapComponents/menus" component={ Menus }/>
+              <Route path="/boostrapComponents/modal" component={ ModalSample }/>
+              <Route path="/boostrapComponents/tooltips" component={ Tooltips }/>
+          </Route>
+        </Route>
+     </Router>
 </Provider>
     ReactDOM.render(provider, document.getElementById("content"));
 
