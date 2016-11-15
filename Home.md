@@ -9,7 +9,10 @@
 1. ReactBootstrap Definitions are derived from  https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/react-bootstrap/react-bootstrap.d.ts
 
 ## Annotation XmlToCreatElement 
-XmlToCreatElement uses Scala XML and generate reactjs createElement 
+* 1. XmlToCreatElement uses Scala XML and generate reactjs createElement 
+* 1. import react.xml.XmlToCreatElement
+
+
 Code Example 
 ``````
  @XmlToCreatElement(true)
@@ -45,6 +48,7 @@ And the generated Code is
 val wizardFormThirdPage: js.Function = ((props: js.Dynamic) ⇒ { { React.createElement("form", js.Dynamic.literal.apply(scala.Tuple2("onSubmit", props.handleSubmit)), React.createElement("div", js.Dynamic.literal.apply(), React.createElement("label", js.Dynamic.literal.apply(), "Favorite Color"), React.createElement(Field, js.Dynamic.literal.apply(scala.Tuple2("component", favoriteColor), scala.Tuple2("name", "favoriteColor")))), React.createElement("div", js.Dynamic.literal.apply(), React.createElement("label", js.Dynamic.literal.apply(scala.Tuple2("htmlFor", "employed")), "Employed"), React.createElement("div", js.Dynamic.literal.apply(), React.createElement(Field, js.Dynamic.literal.apply(scala.Tuple2("component", "input"), scala.Tuple2("type", "checkbox"), scala.Tuple2("id", "employed"), scala.Tuple2("name", "employed"))))), React.createElement("div", js.Dynamic.literal.apply(), React.createElement("label", js.Dynamic.literal.apply(), "Notes"), React.createElement("div", js.Dynamic.literal.apply(), React.createElement(Field, js.Dynamic.literal.apply(scala.Tuple2("placeholder", "Notes"), scala.Tuple2("component", "textarea"), scala.Tuple2("name", "notes"))))), React.createElement("div", js.Dynamic.literal.apply(), React.createElement("button", js.Dynamic.literal.apply(scala.Tuple2("onClick", props.previousPage), scala.Tuple2("type", "button"), scala.Tuple2("className", "previous")), "Previous"), React.createElement("button", js.Dynamic.literal.apply(scala.Tuple2("disabled", props.pristine.$bar$bar(props.submitting)), scala.Tuple2("type", "submit")), "Submit"))) } })
 ``````
 ##Creation of a Custom Component 
+* import react._
 * Custom component extends React Component  
 * we can override methods (componentWillMount, ComponentDidMount, componentWillReceiveProps, ...) 
 * we override render method to display results
