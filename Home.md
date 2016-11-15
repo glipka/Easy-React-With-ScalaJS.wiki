@@ -143,7 +143,7 @@ class AddFriendInput(val props: JSPropsFriendInput) extends Component[JSPropsFri
 
 Documentation of React Boostrap components : https://react-bootstrap.github.io/components.html
  
-object ReactBootstrap contains native instances of boostrap component ( Well ,  Tooltip ,  Thumbnail ,  Tabs  ,  Table ,  Tab , ...). It must be imported in code. 
+object ReactBootstrap contains native instances of boostrap components ( Well ,  Tooltip ,  Thumbnail ,  Tabs  ,  Table ,  Tab , ...). It must be imported in code. 
 
 usage:
 `````` 
