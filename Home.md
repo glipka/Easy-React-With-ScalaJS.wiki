@@ -436,7 +436,12 @@ object ConfigureStore {
     ...
 ``````
 
-###Usage of redux actions  
+
+###Trigger redux actions  
+we can either dispatch a selected action or  use  bindActionCreators (http://redux.js.org/docs/api/bindActionCreators.html)
+
+
+``````
 import examples.basicRouter.redux.newActions.Actions._
 @js.native
 trait JSPropsFriendListApp extends js.Object {
@@ -472,3 +477,4 @@ class FriendListApp(val props: JSPropsFriendListApp) extends Component[JSPropsFr
       <Button bsStyle="info" onClick={ () => props.actions.starFriend(props.id) }>
        
   }
+``````
