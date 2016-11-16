@@ -474,7 +474,8 @@ class FriendListApp(val props: JSPropsFriendListApp) extends Component[JSPropsFr
         <FriendList_ friends={this.props.friendList.stateFriend.friendsById} actions={actions} />
      </div>
     ....
-      <Button bsStyle="info" onClick={ () => props.actions.starFriend(props.id) }>
        
   }
 ``````
+
+ <Button bsStyle="info" onClick={ () => props.actions.starFriend(props.id) }>
