@@ -326,6 +326,11 @@ class Buttons(val props: JSPropsButtons[Any]) extends Component[JSPropsButtons[A
 `````` 
 
 ##Redux 
+`````` 
+import redux.Redux._
+import redux._
+`````` 
+
 
 ###Actions  
 Redux Actions are implemented as Functions which return an object with a type and custom data : 
@@ -374,3 +379,96 @@ object ReducerAccount extends js.Object {
     }
   }
 `````` 
+
+###Creation of store combining reducers
+``````
+@ScalaJSDefined
+class StateFriend(val stateFriend: State1) extends js.Object
+
+@ScalaJSDefined
+object Reducs extends js.Object {
+  val form: js.Function = (stateBefore: js.Any, act: js.Any) => ReduxForm.reducer(stateBefore, act)
+   val reduc2: js.Function = (stateBefore: js.UndefOr[StateFriend], act: GenericAction) => ReducerFriends.friends(stateBefore, act)
+   val accountData: js.Function = (stateBefore: js.UndefOr[AccountData], act: GenericAction) => ReducerAccount.accounts(stateBefore, act)
+}
+
+@ScalaJSDefined
+class State1(
+  val friends: js.Array[Int],
+  val friendsById: js.Array[Friend] // (id,(stared,literal())
+  ) extends js.Object
+
+ 
+object ConfigureStore {
+  var store: Store[Nothing] = _
+  val extension1 = js.Dynamic.global.window.__REDUX_DEVTOOLS_EXTENSION__
+  val extension2 = js.Dynamic.global.window.__REDUX_DEVTOOLS_EXTENSION__()
+  def getInstanceStore(): Store[_] = {
+    val reducers = combineReducers(Reducs)
+    store = createStore(reducers, extension2)
+    return store
+  }
+}
+``````
+
+###Example of a connect Function with mapStateToProps and usage of Provider
+``````  
+    ....
+     val store = ConfigureStore.getInstanceStore
+    ....
+    val mapStateToProps: js.Function = (state: js.Dictionary[Any]) => {
+      val reduc2 = state.getOrElse("reduc2", null)
+      js.Dynamic.literal("store" -> store, "friendList" -> reduc2)
+    }
+    val mapStateToProps2: js.Function = (state: js.Dynamic) => {
+      js.Dynamic.literal("initialValues" -> state.accountData, "store" -> store)
+    }
+
+     
+    val friendList = connect(mapStateToProps, null, null)(js.constructorOf[FriendListApp])
+    @XmlToCreatElement(true)
+    val provider = <Provider store={ store }>
+    <Router history={ browserHistory }>
+             <Route path="/" component={ App1 }>
+             <IndexRoute component={ Home }/>  
+             <Route path="/friends" component={ friendList }/>                             
+              
+    ...
+``````
+
+###Usage of redux actions  
+import examples.basicRouter.redux.newActions.Actions._
+@js.native
+trait JSPropsFriendListApp extends js.Object {
+  def key: UndefOr[String] = js.native
+  def ref: UndefOr[js.Function] = js.native
+  def children: PropsChildren = js.native
+  val store: Store[State1] = js.native
+   def dispatch: js.Function1[Any,Any] = js.native
+   val friendList:FriendObject=js.native
+
+}
+
+@ScalaJSDefined
+class JSStateFriendListApp extends js.Object {
+  var selectedKey = ""
+
+}
+
+@ScalaJSDefined
+class FriendListApp(val props: JSPropsFriendListApp) extends Component[JSPropsFriendListApp, JSStateFriendListApp](props) {
+  ... 
+  val actions =  bindActionCreators(Actions, props.dispatch);
+  
+  
+  @XmlToCreatElement(true)
+  override def render(): Any = {
+    <div>
+        <h1>The FriendList</h1>
+        <AddFriendInput_ addFriend={actions.addFriend} />
+        <FriendList_ friends={this.props.friendList.stateFriend.friendsById} actions={actions} />
+     </div>
+    ....
+      <Button bsStyle="info" onClick={ () => props.actions.starFriend(props.id) }>
+       
+  }
