@@ -485,3 +485,8 @@ we can then trigger a specific action
 ``````
  <Button bsStyle="info" onClick={ () => props.actions.starFriend(props.id) }>
 ``````
+
+
+
+##ReduxForm 
+
