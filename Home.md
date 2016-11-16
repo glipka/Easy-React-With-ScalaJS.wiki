@@ -476,6 +476,9 @@ class FriendListApp(val props: JSPropsFriendListApp) extends Component[JSPropsFr
     ....
        
   }
-``````
+`````` 
 
+we can then trigger a specific action
+``````
  <Button bsStyle="info" onClick={ () => props.actions.starFriend(props.id) }>
+``````
