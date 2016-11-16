@@ -326,9 +326,12 @@ class Buttons(val props: JSPropsButtons[Any]) extends Component[JSPropsButtons[A
 `````` 
 
 ##Redux 
+Object Redux constains utility functions (createStore, combineReducer, ...)
+
 `````` 
 import redux.Redux._
 import redux._
+import reactRedux._
 `````` 
 
 
