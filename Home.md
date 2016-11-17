@@ -828,4 +828,27 @@ class SelectingFormValuesForm ...
 ``````
  <Route path="/wizardForm" component={ WizardForm }/>
 ``````
+``````
+@ScalaJSDefined
+class WizardForm ...
+val WizardFormFirstPage1 = reduxForm(js.Dynamic.literal("form" -> "WizardFormFirstPage", "destroyOnUnmount" -> false, "validate" -> ValidateWizardForm.validate))(wizardFormFirstPage)
+  val WizardFormSecondPage1 = reduxForm(js.Dynamic.literal("form" -> "WizardFormSecondPage", "destroyOnUnmount" -> false, "validate" -> ValidateWizardForm.validate))(wizardFormSecondPage)
+  val WizardFormThirdPage1 = reduxForm(js.Dynamic.literal("form" -> "WizardFormThirdPage", "destroyOnUnmount" -> false, "validate" -> ValidateWizardForm.validate))(wizardFormThirdPage)
+... 
+val previousPage: js.Function = () => {
+    val currentState = this.state
+    this.setState(new JSStateWizardForm(currentState.page - 1))
+  }
+...
+@XmlToCreatElement(true)
+  override def render(): JAny = {
+    <div>
+      { val pageNumber = state.page }
+      { if (state.page == 1) <WizardFormFirstPage1 onSubmit={ nextPage.bind(this) }/> }
+      { if (state.page == 2) <WizardFormSecondPage1 previousPage={ previousPage.bind(this) } onSubmit={ nextPage.bind(this) }/> }
+...
+
+
+
+``````
 
