@@ -1,13 +1,13 @@
 # Welcome to the Easy-React-With-ScalaJS wiki!
 ## package 
-com.glipka.easyReactJS.react
-com.glipka.easyReactJS.react.xml   // contains some annotations
-com.glipka.easyReactJS.react.jsx 
-com.glipka.easyReactJS.reactBootstrap
-com.glipka.easyReactJS.reactRedux 
-com.glipka.easyReactJS.reactRouter 
-com.glipka.easyReactJS.redux
-com.glipka.easyReactJS.reduxForm 
+* com.glipka.easyReactJS.react
+* com.glipka.easyReactJS.react.xml                  // contains some annotations
+* com.glipka.easyReactJS.react.jsx 
+* com.glipka.easyReactJS.reactBootstrap
+* com.glipka.easyReactJS.reactRedux 
+* com.glipka.easyReactJS.reactRouter 
+* com.glipka.easyReactJS.redux
+* com.glipka.easyReactJS.reduxForm 
 
 ## References 
 1. ReactJs Definitions are derived from  https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/react/react.d.ts 
