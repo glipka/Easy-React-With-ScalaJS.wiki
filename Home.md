@@ -589,3 +589,20 @@ val provider = <Provider store={ store }>
                        <Route path="/fieldNormalizingForm" component={ fieldNormalizingForm }/>
 ... 
 ``````
+
+### Available Props in package reduxForm 
+####FieldProp
+``````
+@js.native
+trait FieldProp extends js.Any {
+ 
+  // true if any of the Fields have been marked as touched, false otherwise.
+  val input: InputProps = js.native
+  val meta: MetaProps = js.native
+  val name: js.Dynamic = js.native
+  val label: js.Dynamic = js.native
+  val `type`: js.Dynamic = js.native
+
+}
+``````
+
