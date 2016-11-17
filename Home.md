@@ -724,3 +724,22 @@ class MetaProps extends js.Any {
 
 }
 ``````
+
+###Example of renderField 
+``````
+ @XmlToCreatElement(true)
+  val renderField: js.Function = (props: FieldProp) =>
+    <div>
+      <label>{ props.label }</label>
+      <div>
+        <input type={ props.`type` } onFocus={ (evt: js.Any) => props.input.onFocus } onDrop={ (evt: js.Any) => props.input.onDrop(evt) } onDragStart={ (evt: js.Any) => props.input.onDragStart(evt) } onBlur={ (evt: js.Any) => props.input.onBlur(evt) } onChange={ (evt: js.Any) => props.input.onChange(evt) } name={ props.name } value={ props.input.value } placeholder={ props.input.name }/>
+        <span> { props.meta.error }  </span>
+      </div>
+    </div>
+ ``````
+`````` 
+  @XmlToCreatElement(true)
+  override def render(): JAny = {
+    <form onSubmit={ props.handleSubmit }>
+      <Field name="username" type="text" component={renderField } label="Username"/>
+ ``````
