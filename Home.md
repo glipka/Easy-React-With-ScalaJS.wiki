@@ -582,4 +582,9 @@ object Reducs extends js.Object {
 
 ``````
     val fieldNormalizingForm = reduxForm(js.Dynamic.literal("form" -> "fieldNormalizingForm", "initialValues" -> js.Dynamic.literal("min" -> 1, "max" -> 10)))(js.constructorOf[FieldNormalizingForm])
+... 
+val provider = <Provider store={ store }>
+                     <Router history={ browserHistory }>
+                       <Route path="/fieldNormalizingForm" component={ fieldNormalizingForm }/>
+... 
 ``````
