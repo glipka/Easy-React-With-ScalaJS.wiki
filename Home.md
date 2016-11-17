@@ -752,13 +752,12 @@ class MetaProps extends js.Any {
     <form onSubmit={ props.handleSubmit(submit.bind(this)) }>
 
 ``````
+``````
  val submit: js.Function = (values: js.Dynamic) => {
       ....
      val erreur1 = new SubmissionError(js.Dynamic.literal("username" -> "username does not exist", "_error" -> "Login failed!"))
      val rejectedPromise1=js.Promise.reject(erreur1)
      rejectedPromise1
      
-  
 ``````
 
-``````
