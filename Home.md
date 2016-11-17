@@ -606,3 +606,121 @@ trait FieldProp extends js.Any {
 }
 ``````
 
+####InputProps 
+``````
+@js.native
+class InputProps extends js.Any {
+  /**
+   *     An alias for value only when value is a boolean.
+   *      Provided for convenience of destructuring the whole field object into the props of a form element.
+   *
+   */
+  var value: String = js.native
+  var checked: Boolean = js.native
+  /**
+   * The name prop passed in.
+   */
+
+  var name: String = js.native
+
+  /**
+   * A function to call when the form field loses focus. It expects to either receive the React SyntheticEvent or the current value of the field.
+   */
+  val onBlur: js.Function1[js.Any, js.Any] = js.native
+  
+
+  /**
+   *    A function to call when the form field is changed. It expects to either receive the React SyntheticEvent or the new value of the field.
+   */
+  def onChange: js.Function1[js.Any, js.Any ] = js.native
+
+  /**
+   *   A function to call when the form field receives a dragStart event.
+   *   Saves the field value in the event for giving the field it is dropped into.
+   */
+  def onDragStart: js.Function1[js.Any, js.Any] = js.native
+
+  /**
+   *     A function to call when the form field receives a drop event.
+   */
+  def onDrop: js.Function1[js.Any, js.Any] = js.native
+
+  /**
+   *   A function to call when the form field receives focus.
+   */
+  def onFocus: js.Function  = js.native
+
+}
+``````
+
+####MetraProps 
+``````
+@js.native
+class MetaProps extends js.Any {
+
+  /**
+   *   true if this field currently has focus. It will only work if you are passing onFocus to your input element.
+   */
+  var active: Boolean = js.native
+
+  /**
+   * true if this field has been set with the AUTOFILL action and has not since been changed with a CHANGE action. This is useful to render the field in a way that the user can tell that the value was autofilled for them.
+   */
+  var autofilled: Boolean = js.native
+
+  /**
+   *    true if the form is currently running asynchronous validation because this field was blurred.
+   */
+
+  var asyncValidating: Boolean = js.native
+
+  /**
+   * true if the field value has changed from its initialized value. Opposite of pristine.
+   */
+  var dirty: Boolean = js.native
+
+  /**
+   *  The Redux dispatch function.
+   */
+  var dispatch: js.Function = js.native
+
+  /**
+   *   The error for this field if its value is not passing validation.
+   *   Both synchronous, asynchronous, and submit validation errors will be reported here.
+   */
+  var error: js.Dynamic = js.native
+
+ 
+
+  /**
+   *  true if the field value fails validation (has a validation error). Opposite of valid.
+   */
+  var invalid: Boolean = js.native
+
+  /**
+   *  true if the field value is the same as its initialized value. Opposite of dirty.
+   */
+  var pristine: Boolean = js.native
+
+  /**
+   * true if the field is currently being submitted
+   */
+  var submitting: Boolean = js.native
+
+  /**
+   * true if the field has been touched. By default this will be set when the field is blurred.
+   */
+  var touched: Boolean = js.native
+
+  /**
+   *  true if the field value passes validation (has no validation errors). Opposite of invalid.
+   */
+  var valid: Boolean = js.native
+
+  /**
+   *  true if this field has ever had focus. It will only work if you are passing onFocus to your input element.
+   */
+  var visited: Boolean = js.native
+
+}
+``````
