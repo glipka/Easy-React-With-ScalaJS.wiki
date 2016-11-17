@@ -578,7 +578,7 @@ object Reducs extends js.Object {
   val form: js.Function = (stateBefore: js.Any, act: js.Any) => ReduxForm.reducer(stateBefore, act) 
 ....
 ``````
-### decorate component with reduxForm
+### Decorate component with reduxForm
 
 ``````
 val fieldNormalizingForm = reduxForm(js.Dynamic.literal("form" -> "fieldNormalizingForm", "initialValues" -> js.Dynamic.literal("min" -> 1, "max" -> 10)))(js.constructorOf[FieldNormalizingForm])
