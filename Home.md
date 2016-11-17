@@ -847,8 +847,44 @@ val previousPage: js.Function = () => {
       { if (state.page == 1) <WizardFormFirstPage1 onSubmit={ nextPage.bind(this) }/> }
       { if (state.page == 2) <WizardFormSecondPage1 previousPage={ previousPage.bind(this) } onSubmit={ nextPage.bind(this) }/> }
 ...
-
-
-
 ``````
 
+###Example FieldArrayForm 
+
+``````
+@ScalaJSDefined
+class FieldArraysForm ...
+...
+ @XmlToCreatElement(true)
+  override def render(): JAny = {
+    <form onSubmit={ props.handleSubmit }>
+      <Field name="clubName" type="text" component={ renderField } label="Club Name"/>
+      <FieldArray name="members" component={ renderMembers }/>
+      <div>
+        <button type="submit" disabled={ props.submitting }>Submit</button>
+        <button type="button" disabled={ props.pristine || props.submitting } onClick={ props.reset }>Clear Values</button>
+      </div>
+    </form>
+
+ @XmlToCreatElement(true)
+  val renderMembers: js.Function = (props1: FieldArrayProp) =>
+    <ul>
+      <li>
+        <button type="button" onClick={ () => props1.fields.push(literal()) }>Add Member</button>
+        { <span>{ props.error }</span> }
+      </li>
+      {
+        props1.fields.map(
+          (member: String, index: Int) =>
+            <li key={ index }>
+              <button type="button" title="Remove Member" onClick={ () => props1.fields.remove(index) }>Remove Member</button>
+              <h4>Member   #{ index + 1 }</h4>
+              <Field name={ member + ".firstName" } type="text" component={ renderField } label="First Name"/>
+              <Field name={ member + ".lastName" } type="text" component={ renderField } label="Last Name"/>
+              <FieldArray name={ member + ".hobbies" } component={ renderHobbies }/>
+            </li>)
+      }
+    </ul>
+...
+
+``````
