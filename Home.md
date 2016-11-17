@@ -824,3 +824,8 @@ class SelectingFormValuesForm ...
       }
  ...
 ``````
+###Wizard Form 
+``````
+ <Route path="/wizardForm" component={ WizardForm }/>
+``````
+
