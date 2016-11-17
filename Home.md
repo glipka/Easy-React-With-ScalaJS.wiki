@@ -750,7 +750,7 @@ class MetaProps extends js.Any {
  @XmlToCreatElement(true)
   override def render(): JAny = {
     <form onSubmit={ props.handleSubmit(submit.bind(this)) }>
-
+    ...
 ``````
 ``````
  val submit: js.Function = (values: js.Dynamic) => {
