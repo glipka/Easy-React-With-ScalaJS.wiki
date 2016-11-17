@@ -743,3 +743,22 @@ class MetaProps extends js.Any {
     <form onSubmit={ props.handleSubmit }>
       <Field name="username" type="text" component={renderField } label="Username"/>
  ``````
+
+
+###Example of submitValidationForm 
+``````
+ @XmlToCreatElement(true)
+  override def render(): JAny = {
+    <form onSubmit={ props.handleSubmit(submit.bind(this)) }>
+
+``````
+ val submit: js.Function = (values: js.Dynamic) => {
+      ....
+     val erreur1 = new SubmissionError(js.Dynamic.literal("username" -> "username does not exist", "_error" -> "Login failed!"))
+     val rejectedPromise1=js.Promise.reject(erreur1)
+     rejectedPromise1
+     
+  
+``````
+
+``````
