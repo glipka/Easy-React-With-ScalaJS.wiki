@@ -783,3 +783,44 @@ object ValidateAsyncSubmit extends js.Object {
 
   }
 ``````
+###Selecting form values 
+
+``````
+ val selectingFormValuesForm1 = reduxForm(js.Dynamic.literal("form" -> "selectingFormValues"))(js.constructorOf[SelectingFormValuesForm])
+
+    val selector = formValueSelector("selectingFormValues") // <-- same as form name
+    val selectingFormValuesForm2 = connect(
+      (state: js.Dictionary[Any]) => {
+        // can select values individually
+        val hasEmailValue = selector(state, "hasEmail")
+        val favoriteColorValue = selector(state, "favoriteColor")
+        // or together as a group
+        val firstNameAndLastName = selector(state, "firstName", "lastName")
+        val firstName = firstNameAndLastName.firstName
+        val lastName = firstNameAndLastName.lastName
+        js.Dynamic.literal(
+          "hasEmailValue" -> hasEmailValue,
+          "favoriteColorValue" -> favoriteColorValue,
+          "fullName" -> (firstName + ":" + lastName))
+
+      }, null, null)(selectingFormValuesForm1)
+``````
+``````
+class SelectingFormValuesForm ...
+ ...
+ @XmlToCreatElement(true)
+  override def render(): Any = { 
+ ...
+ {
+        if (!isUndefined(props.favoriteColorValue) && props.favoriteColorValue.toString != "") {
+          <div style={
+            js.Dynamic.literal(
+              "height" -> 80,
+              "width" -> 200,
+              "margin" -> "10px auto",
+              "backgroundColor" -> props.favoriteColorValue)
+          }/>
+        }
+      }
+ ...
+``````
