@@ -726,6 +726,14 @@ class MetaProps extends js.Any {
 ``````
 
 ###Example of renderField 
+
+`````` 
+  @XmlToCreatElement(true)
+  override def render(): JAny = {
+    <form onSubmit={ props.handleSubmit }>
+      <Field name="username" type="text" component={renderField } label="Username"/>
+``````
+
 ``````
  @XmlToCreatElement(true)
   val renderField: js.Function = (props: FieldProp) =>
@@ -736,12 +744,6 @@ class MetaProps extends js.Any {
         <span> { props.meta.error }  </span>
       </div>
     </div>
- ``````
-`````` 
-  @XmlToCreatElement(true)
-  override def render(): JAny = {
-    <form onSubmit={ props.handleSubmit }>
-      <Field name="username" type="text" component={renderField } label="Username"/>
  ``````
 
 
