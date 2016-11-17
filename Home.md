@@ -765,7 +765,10 @@ class MetaProps extends js.Any {
 
 ###Example of asyncValidate 
 `````` 
-  @ScalaJSDefined
+  val asyncValidateForm = reduxForm(js.Dynamic.literal("form" -> "AsyncValidation", "validate" -> ValidateAsyncSubmit.validate, "asyncValidate" -> ValidateAsyncSubmit.asyncValidate, "asyncBlurFields" -> js.Array("username")))(js.constructorOf[AsyncValidateForm])
+`````` 
+`````` 
+ @ScalaJSDefined
 object ValidateAsyncSubmit extends js.Object {
   @ScalaJSDefined
   class Errors extends js.Object {
@@ -774,9 +777,6 @@ object ValidateAsyncSubmit extends js.Object {
 
   }
  
-  val asyncValidateForm = reduxForm(js.Dynamic.literal("form" -> "AsyncValidation", "validate" -> ValidateAsyncSubmit.validate, "asyncValidate" -> ValidateAsyncSubmit.asyncValidate, "asyncBlurFields" -> js.Array("username")))(js.constructorOf[AsyncValidateForm])
-`````` 
-`````` 
  val asyncValidate: js.Function = (values: js.Dynamic) => {
     ...   
     throw new js.JavaScriptException(js.Dynamic.literal("username" -> "bad userName"))
