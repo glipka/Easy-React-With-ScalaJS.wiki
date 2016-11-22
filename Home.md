@@ -38,7 +38,7 @@ val reduxForm ="org.webjars.npm" % "redux-form" % "6.2.0" / "redux-form.js"   mi
 val reactBootstrap ="org.webjars.npm" % "react-bootstrap" % "0.30.6" / "react-bootstrap.js" minified "react-bootstrap.min.js" dependsOn  ("dist/react-with-addons.js","react-dom.js")
 //val reactRouterBootstrapxxxxx= "org.webjars.npm" % "react-router-bootstrap" % "0.23.1" / "ReactRouterBootstrap.js"  minified "ReactRouterBootstrap.min.js" dependsOn "ReactRouter.js"
 // react-router" % "4.0.0-2" 2.8.1
-val reactRouter= "org.webjars.npm" % "react-router" % "4.0.0-2" / "umd/react-router.js"  minified "react-router.min.js" dependsOn ("dist/react-with-addons.js","react-dom.js")
+val reactRouter= "org.webjars.npm" % "react-router" % ""4.0.0-alpha.6" / "react-router.js"  minified "react-router.min.js" dependsOn ("dist/react-with-addons.js","react-dom.js")
 val reactDom= "org.webjars.npm" % "react-dom" % "15.3.2" / "react-dom.js"         commonJSName "ReactDOM" minified "react-dom.min.js"   dependsOn "dist/react-with-addons.js"
 
 
