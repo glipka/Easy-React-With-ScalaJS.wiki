@@ -275,6 +275,8 @@ Documentation of React Router : https://github.com/ReactTraining/react-router
   }
 
 ``````
+`````` 
+ //  *** Example ReactRouter 4.0.0
   @XmlToCreatElement
     val noMatch:js.Function = (location:  js.Dynamic ) => {   // revoir reactRouter.location
       <div>
@@ -323,10 +325,10 @@ Documentation of React Router : https://github.com/ReactTraining/react-router
     ReactDOM.render(provider2, document.getElementById("content"));
 
 ``````
-     Example ReactRouter 4.0.0 
 
 
-``````
+
+ 
 
 ## ReactBoostrap 
 
