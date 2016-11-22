@@ -225,7 +225,7 @@ import reactRouter.ReactRouter._
 ``````
 Documentation of React Router : https://github.com/ReactTraining/react-router
 ``````
- 
+    //    *****  ReactRouter 3.0.0 
     val friendList = connect(mapStateToProps, null, null)(js.constructorOf[FriendListApp])
     // pour les reduxForm, il ne faut pas d'objet connect
     val sampleForm = reduxForm(js.Dynamic.literal("form" -> "sampleForm"))(js.constructorOf[SampleForm])
@@ -275,8 +275,58 @@ Documentation of React Router : https://github.com/ReactTraining/react-router
   }
 
 ``````
+  @XmlToCreatElement
+    val noMatch:js.Function = (location:  js.Dynamic ) => {   // revoir reactRouter.location
+      <div>
+        <h3>No match for <code>{ location.location.pathname }</code></h3>
+      </div>
+    }
+     // il faudra tester MatchGroup (pas exporté  pour le moment dans le code js du composant reactROuter)
+    
+    @XmlToCreatElement(true)
+    val provider2 = <Provider store={ store }>
+                      <BrowserRouter>
+                        <div>
+                          <div>
+                            <h1>*** samples Redux Form ***</h1>
+                            <ul role="nav">
+                              <li><Link to="/submitValidationForm" activeStyle={ red }>Redux-Form : submitValidationForm</Link></li>
+                              <li><Link to="/syncValidationForm" activeStyle={ red }>Redux-Form : syncValidationForm</Link></li>
+                              <li><Link to="/asyncValidateForm" activeStyle={ red }>Redux-Form : AsyncValidateForm</Link></li>
+                              <li><Link to="/initializeFromStateForm" activeStyle={ red }>Redux-Form : initializeFromStateForm</Link></li>
+                              <li><Link to="/selectingFormValuesForm" activeStyle={ red }>Redux-Form : selectingFormValuesForm</Link></li>
+                              <li><Link to="/fieldNormalizingForm" activeStyle={ red }>Redux-Form : fieldNormalizingForm</Link></li>
+                              <li><Link to="/fieldArraysForm" activeStyle={ red }>Redux-Form : fieldArrayForm</Link></li>
+                              <li><Link to="/wizardForm" activeStyle={ red }>Redux-Form : wizardForm</Link></li>
+                              <li><Link to="/griddle" activeStyle={ red }>Griddle</Link></li>
+                              <li><Link to="/griddlexx" activeStyle={ red }>Bad Location</Link></li>
+                            </ul>
+                            <hr/>
+                          </div>
+                          <div>
+                            <Match exactly={ true } pattern="/" component={ home }/>
+                            <Match pattern="/submitValidationForm" component={ submitValidationForm }/>
+                            <Match pattern="/syncValidationForm" component={ syncValidationForm }/>
+                            <Match pattern="/asyncValidateForm" component={ asyncValidateForm }/>
+                            <Match pattern="/initializeFromStateForm" component={ initializeFromStateForm }/>
+                            <Match pattern="/fieldNormalizingForm" component={ fieldNormalizingForm }/>
+                            <Match pattern="/wizardForm" component={ WizardForm }/>
+                            <Match pattern="/fieldArraysForm" component={ fieldArraysForm }/>
+                            <Match pattern="/selectingFormValuesForm" component={ selectingFormValuesForm2 }/>
+                            <Match pattern="/griddle" component={ Griddle1 }/>
+                            <Miss component={ noMatch }/>
+                          </div>
+                        </div>
+                      </BrowserRouter>
+                    </Provider>
+
+    ReactDOM.render(provider2, document.getElementById("content"));
+
+``````
+     Example ReactRouter 4.0.0 
 
 
+``````
 
 ## ReactBoostrap 
 
