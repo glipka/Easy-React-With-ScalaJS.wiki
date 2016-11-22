@@ -799,7 +799,7 @@ class MetaProps extends js.Any {
  ``````
 
 
-###Example of submitValidationForm 
+###Example of submitValidationForm   http://redux-form.com/6.0.0-alpha.5/examples/submitValidation/
 ``````
  @XmlToCreatElement(true)
   override def render(): JAny = {
@@ -815,7 +815,7 @@ class MetaProps extends js.Any {
      
 ``````
 
-###Example of asyncValidate 
+###Example of asyncValidate http://redux-form.com/6.0.0-alpha.5/examples/asyncValidation/
 `````` 
   val asyncValidateForm = reduxForm(js.Dynamic.literal("form" -> "AsyncValidation", "validate" -> ValidateAsyncSubmit.validate, "asyncValidate" -> ValidateAsyncSubmit.asyncValidate, "asyncBlurFields" -> js.Array("username")))(js.constructorOf[AsyncValidateForm])
 `````` 
@@ -835,7 +835,7 @@ object ValidateAsyncSubmit extends js.Object {
 
   }
 ``````
-###Selecting form values 
+###Selecting form values   http://redux-form.com/6.2.0/examples/selectingFormValues/
 
 ``````
  val selectingFormValuesForm1 = reduxForm(js.Dynamic.literal("form" -> "selectingFormValues"))(js.constructorOf[SelectingFormValuesForm])
@@ -876,7 +876,7 @@ class SelectingFormValuesForm ...
       }
  ...
 ``````
-###Wizard Form 
+###Wizard Form   http://redux-form.com/6.2.0/examples/wizard/
 ``````
  <Route path="/wizardForm" component={ WizardForm }/>
 ``````
@@ -901,7 +901,7 @@ val previousPage: js.Function = () => {
 ...
 ``````
 
-###Example FieldArrayForm 
+###Example FieldArrayForm http://redux-form.com/6.2.0/examples/fieldArrays/
 
 ``````
 @ScalaJSDefined
