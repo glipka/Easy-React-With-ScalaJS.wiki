@@ -12,7 +12,10 @@
 ## Samples 
 sample application with reactRouter,ReduxForm  https://github.com/glipka/easyReactWithScalaJSSample1
 
-sample application with reactRouter,reactBootstrap  https://github.com/glipka/easyReactWithScalaJSSample2
+sample application with reactRouter,reactBootstrap  https://github.com/glipka/easyReactWithScalaJSSample2 
+
+sample application ajax and griddle-react  https://github.com/glipka/easyReactWithScalaJSSample3
+
 
 ## References 
 1. ReactJs Definitions are derived from  https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/react/react.d.ts 
